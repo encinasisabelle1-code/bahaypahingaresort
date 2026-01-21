@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bahay Pahinga Resort</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --green-dark: #2f6f4e;
+    --green-light: #e6f4ec;
+    --green-accent: #4caf7d;
+    --sand: #f5f2eb;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--sand);
+    color: #333;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(to right, var(--green-dark), var(--green-accent));
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  nav h1 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 38px;
+    letter-spacing: 2px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+  }
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+  nav ul li a:hover {
+    color: #eafff3;
+    text-decoration: underline;
+  }
+
+  /* HERO */
+  .hero {
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url("images/hero-beach.jpg"); /* Replace with your hero image */
+    background-size: cover;
+    background-position: center;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/bamboo-pattern.png"); /* Filipino native texture (optional) */
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+    z-index: 1;
+    animation: fadeUp 1.6s ease forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .hero-tagline {
+    font-size: 24px;
+    font-weight: 300;
+    margin-bottom: 25px;
+  }
+  .hero button {
+    padding: 14px 40px;
+    border: none;
+    border-radius: 30px;
+    background: var(--green-accent);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .hero button:hover {
+    background: #3d8f6a;
+  }
+
+  /* WAVE DIVIDER */
+  .wave {
+    overflow: hidden;
+    line-height: 0;
+  }
+  .wave svg {
+    height: 100px;
+    width: 100%;
+  }
+  .wave path {
+    fill: var(--sand);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 70px 10%;
+  }
+  section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--green-dark);
+    margin-bottom: 25px;
+  }
+  .section-box {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .section-box.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* IMAGE PLACEHOLDER */
+  .image-box {
+    margin: 25px 0;
+    text-align: center;
+  }
+  .image-box img {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 15px;
+  }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  th {
+    background: var(--green-dark);
+    color: white;
+    padding: 12px;
+  }
+  td {
+    padding: 12px;
+    border: 1px solid #ddd;
+  }
+  tr:nth-child(even) {
+    background: var(--green-light);
+  }
+
+  /* CONTACT */
+  .contact-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+  .contact-card {
+    background: var(--green-light);
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+  }
+  .contact-card:hover {
+    transform: translateY(-5px);
+  }
+
+  /* GALLERY GRID */
+  .gallery-container {
+    max-width: 900px;
+    margin: 40px auto 0;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  .gallery-grid img:hover {
+    transform: scale(1.05);
+  }
+
+  /* SOFT BEACH SOUND TOGGLE */
+  .sound-toggle {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 2000;
+  }
+  #soundBtn {
+    background: var(--green-accent);
+    border: none;
+    padding: 14px 20px;
+    border-radius: 25px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s;
+  }
+  #soundBtn:hover {
+    background: #3d8f6a;
+  }
+
+  /* BOOKING FORM */
+  .booking-form {
+    max-width: 600px;
+    margin: 40px auto 0;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  .booking-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--green-dark);
+  }
+  .booking-form input,
+  .booking-form select,
+  .booking-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  .booking-form textarea {
+    resize: vertical;
+  }
+  .booking-form button {
+    background: var(--green-accent);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .booking-form button:hover {
+    background: #3d8f6a;
+  }
+
+  /* FIND US MAP */
+  .map-container {
+    margin: 40px auto;
+    max-width: 700px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 12px;
+    }
+    nav h1 {
+      font-size: 30px;
+    }
+    nav ul {
+      gap: 15px;
+    }
+    .hero-title {
+      font-size: 36px;
+    }
+    .hero-tagline {
+      font-size: 18px;
+    }
+    section {
+      padding: 50px 7%;
+    }
+    section h3 {
+      font-size: 28px;
+    }
+    .booking-form {
+      padding: 25px;
+    }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <h1>Bahay Pahinga Resort</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#rates">Rates</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#findus">Find Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Bahay Pahinga Resort</h1>
+      <h2 class="hero-tagline">A True Place of Rest for Every Family</h2>
+      <p>
+        A peaceful Filipino-inspired beachfront resort where families relax, reconnect, and create meaningful
+        memories by the sea.
+      </p>
+      <button onclick="location.href='#rates'">View Rates</button>
+    </div>
+  </div>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave">
+    <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+      <path d="M0.00,49.98 C150.00,150.00 349.94,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z"></path>
+    </svg>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h3>About Bahay Pahinga Resort</h3>
+    <div class="section-box">
+      <p>
+         Bahay Pahinga Resort is a peaceful, family-friendly beachfront resort designed for relaxation, bonding, and comfort. With soft sand, fresh sea breeze, and open green spaces, the resort offers a safe and welcoming environment for families, children, and friends. Inspired by Filipino native design, Bahay Pahinga feels warm and familiar, making every guest feel at home while enjoying nature. It is a place where parents can unwind, children can play safely, and loved ones can share simple yet meaningful moments by the sea. At Bahay Pahinga Resort, we believe that true rest comes from simplicity, calm surroundings, and a deep connection with nature. Here, time slows down, worries fade away, and guests are welcomed with warmth, as if they are coming home. The resort was created for Filipino families who want to relax and spend quality time together without spending too much.
+     </p>
+
+      <div class="image-box">
+        <img src="https://i.pinimg.com/1200x/48/c3/2b/48c32b7d68a16f0547dc79e1d7c8a9a1.jpg" alt="Resort View" />
+      </div>
+
+      <h4>Mission</h4>
+      <p>
+        To offer a budget-friendly, safe, and relaxing resort experience for Filipino families while promoting quality
+        time and respect for nature.
+      </p>
+
+      <h4>Vision</h4>
+      <p>To be a well-known Filipino-inspired family resort that provides affordable relaxation, warm hospitality, and lasting memories.</p>
+
+      <h4>Background</h4>
+      <p>
+       We decided to build a resort because we wanted to have a place where people, especially families and tourists, could relax and enjoy themselves. We believe that it is important to have a well-maintained and safe place to visit that will contribute to the health and well-being of visitors.  
+‎One of the main reasons why we built a resort was to have a business and earn money. We noticed that many people were looking for a place to go during vacations and weekends. Through the resort, we had the opportunity to earn money while providing quality service to our guests. 
+‎In addition, we also want to help develop tourism in our area. The resort helps to better understand our community and encourage tourists to visit. Because of this, the natural beauty of our area and the culture of the people here are more noticeable.  Building the resort is our way to provide jobs to local residents. Many people have been given jobs as employees of the resort, so it has helped with their daily needs and the development of our community.  
+‎Above all, we built the resort to have a good place to rest and have fun for everyone. Our goal is to provide a happy experience and memories to every guest who comes. For us, the resort is not just a business but a way to share comfort and joy with others. Our decision to build a resort is the result of the desire to earn money, help tourism, provide jobs, and bring happiness to people. We believe that a resort with good intentions becomes beneficial to the owner and the entire community.   
+      </p>
+
+      <h4>Location Description</h4>
+      <p>
+          A peaceful place at sunset with clear waters, fine white sand, and tall coconut trees along the shore, creating a calm and relaxing view.
+     </p>
+    </div>
+  </section>
+
+  <!-- RATES -->
+  <section id="rates">
+    <h3>Affordable Rates & Packages</h3>
+    <div class="section-box">
+      <h4>Entrance Fees</h4>
+      <table>
+        <tr>
+          <th>Category</th>
+          <th>Rate</th>
+        </tr>
+        <tr>
+          <td>Adults</td>
+          <td>₱50</td>
+        </tr>
+        <tr>
+          <td>Children (5–12 yrs)</td>
+          <td>₱35</td>
+        </tr>
+        <tr>
+          <td>Children below 5 yrs</td>
+          <td>₱20</td>
+        </tr>
+        <tr>
+          <td>Senior Citizens / PWD</td>
+          <td>₱30</td>
+        </tr>
+      </table>
+
+      <h4>Cottage Rental</h4>
+      <table>
+        <tr>
+          <th>Type</th>
+          <th>Capacity</th>
+          <th>Rate</th>
+        </tr>
+        <tr>
+          <td>Small Cottage</td>
+          <td>6–8 pax</td>
+          <td>₱500</td>
+        </tr>
+        <tr>
+          <td>Medium Cottage</td>
+          <td>10–12 pax</td>
+          <td>₱800</td>
+        </tr>
+        <tr>
+          <td>Large Family Cottage</td>
+          <td>15–20 pax</td>
+          <td>₱1,200</td>
+        </tr>
+      </table>
+
+      <h4>Overnight Rooms</h4>
+      <table>
+        <tr>
+          <th>Room Type</th>
+          <th>Rate</th>
+        </tr>
+        <tr>
+          <td>Native Family Room (4 pax)</td>
+          <td>₱1,600 / night</td>
+        </tr>
+        <tr>
+          <td>Extra Person</td>
+          <td>₱450</td>
+        </tr>
+      </table>
+
+      <h4>Family Day Tour Package</h4>
+      <table>
+        <tr>
+          <th>Package</th>
+          <th>Inclusions</th>
+        </tr>
+        <tr>
+          <td>₱6,500</td>
+          <td>Entrance for 5 persons, 1 Medium Cottage, Free use of beach & common areas</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules">
+    <h3>Resort Rules & Policies</h3>
+    <div class="section-box">
+      <ul>
+        <li>Cleanliness and proper waste disposal must be observed.</li>
+        <li>Children must be supervised at all times.</li>
+        <li>Quiet hours: 10:00 PM – 6:00 AM.</li>
+        <li>Cooking allowed only in designated areas.</li>
+        <li>Smoking only in designated areas.</li>
+        <li>Illegal substances, gambling, and violence are strictly prohibited.</li>
+        <li>Management reserves the right to refuse entry or remove violators.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h3>Gallery</h3>
+    <div class="gallery-container section-box">
+      <div class="gallery-grid">
+        <img src="https://i.pinimg.com/736x/32/f8/13/32f813fbd53d9c3af248d57a66fdbd8f.jpg" alt="Gallery Image 1" />
+        <img src="https://i.pinimg.com/736x/52/e6/92/52e692cb92f7e34499616f70ec086728.jpg" alt="Gallery Image 2" />
+        <img src="https://i.pinimg.com/1200x/31/4d/c0/314dc0e67145758763b84de21cc0fe55.jpg" alt="Gallery Image 3" />
+        <img src="https://i.pinimg.com/736x/81/2b/18/812b181bae4503377a3eaabc501d9591.jpg" alt="Gallery Image 4" />
+        <img src="https://i.pinimg.com/736x/b1/4a/21/b14a216c50d82e8f3b9cfb11cd8be27d.jpg" alt="Gallery Image 5" />
+        <img src="https://i.pinimg.com/736x/8c/6a/ba/8c6aba4a46146f07f80f5e88dba80743.jpg" alt="Gallery Image 6" />
+        <img src="https://i.pinimg.com/736x/28/fd/ee/28fdee1b83dbf70e1cf6c7e5572b710f.jpg" alt="Gallery Image 7" />
+        <img src="https://i.pinimg.com/736x/34/08/7a/34087a2a55a2181ce65499aba9597e59.jpg" alt="Gallery Image 8" />
+        <img src="https://i.pinimg.com/736x/ff/38/67/ff3867acc22e495262315cc90847b0fc.jpg" alt="Gallery Image 9" />
+        <img src="https://i.pinimg.com/1200x/68/09/9b/68099b297ac94ad408735c8b20016c13.jpg" alt="Gallery Image 10" />
+        <img src="https://i.pinimg.com/736x/cb/db/17/cbdb17e97adb6127dc5bab8f8a043ba5.jpg" alt="Gallery Image 11" />
+        <img src="https://i.pinimg.com/736x/a7/83/5b/a7835b959c2b81fdbeaf7a0dcde75ab6.jpg" alt="Gallery Image 12" />
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <h3>Booking Form</h3>
+    <form class="booking-form" onsubmit="return submitBooking(event)">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required />
+
+      <label for="guests">Number of Guests</label>
+      <select id="guests" name="guests" required>
+        <option value="" disabled selected>Select guests</option>
+        <option value="1-4">1-4</option>
+        <option value="5-10">5-10</option>
+        <option value="11-15">11-15</option>
+        <option value="16+">16 or more</option>
+      </select>
+
+      <label for="checkin">Check-in Date</label>
+      <input type="date" id="checkin" name="checkin" required />
+
+      <label for="checkout">Check-out Date</label>
+      <input type="date" id="checkout" name="checkout" required />
+
+      <label for="message">Additional Requests</label>
+      <textarea id="message" name="message" rows="4"></textarea>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+  </section>
+
+  <!-- FIND US -->
+  <section id="findus">
+    <h3>Find Us</h3>
+    <div class="map-container section-box">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.103263253305!2d121.05331731482874!3d14.568373489843329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397cc6a13c35e25%3A0x687d3aa650255e59!2sBuhangin%20Beach!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h3>Contact Information</h3>
+    <div class="contact-box">
+      <div class="contact-card">
+        <strong>📍 Location</strong><br />
+        Buhangin Beach, Philippines
+      </div>
+      <div class="contact-card">
+        <strong>📱 Mobile</strong><br />
+        +63 945 807 7405
+      </div>
+      <div class="contact-card">
+        <strong>☎️ Landline</strong><br />
+        (02) 7654 3210
+      </div>
+      <div class="contact-card">
+        <strong>📧 Email</strong><br />
+        info@bahaypahingaresort.ph
+      </div>
+      <div class="contact-card">
+        <strong>🌐 Social Media</strong><br />
+        Facebook: @BahayPahingaResort<br />
+        Instagram: @bahaypahinga_resort
+      </div>
+      <div class="contact-card">
+        <strong>⏰ Office Hours</strong><br />
+        Monday – Sunday<br />
+        8:00 AM – 8:00 PM
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Bahay Pahinga Resort | A True Place of Rest for Every Family</footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Scroll reveal animation for section-box
+    const sections = document.querySelectorAll('.section-box');
+    window.addEventListener('scroll', () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 150) {
+          section.classList.add('active');
+        }
+      });
+    });
+
+    // Soft beach sound toggle button
+    const soundBtn = document.createElement('button');
+    soundBtn.id = 'soundBtn';
+    soundBtn.textContent = '🔈 Play Beach Sound';
+    soundBtn.className = 'sound-toggle';
+    document.body.appendChild(soundBtn);
+
+    const beachSound = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); // Replace with your beach sound mp3 URL
+    beachSound.loop = true;
+
+    let isPlaying = false;
+    soundBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        beachSound.play();
+        soundBtn.textContent = '🔇 Pause Beach Sound';
+      } else {
+        beachSound.pause();
+        soundBtn.textContent = '🔈 Play Beach Sound';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // Booking form submission (dummy alert)
+    function submitBooking(e) {
+      e.preventDefault();
+      alert('Thank you for your booking request! We will contact you soon.');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
